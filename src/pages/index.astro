@@ -16,11 +16,10 @@ const cheapestPrice = getMinPriceOption();
 const priceFrom = `от ${formatPriceOption(cheapestPrice)}`;
 const pageDescription = `Психолог Полина Дворецкая в Ярославле: очные и онлайн-консультации, ${priceFrom}. Помогу с отношениями, тревогой, кризисами и поиском себя. Запись в Telegram.`;
 
-const psychologistSchema = {
+const localBusinessSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Psychologist',
-  name: 'Полина Дворецкая',
-  jobTitle: 'Практикующий психолог, кризисный психолог',
+  '@type': 'LocalBusiness',
+  name: 'Психолог Полина Дворецкая',
   url: SITE_URL,
   image: `${SITE_URL}/og-image.jpg`,
   email: SocialLink.Email,
@@ -34,6 +33,17 @@ const psychologistSchema = {
     { '@type': 'City', name: 'Ярославль' },
     { '@type': 'AdministrativeArea', name: 'Online' },
   ],
+  sameAs: [SocialLink.B17, SocialLink.Telegram, SocialLink.Vk, SocialLink.Max],
+};
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Полина Дворецкая',
+  jobTitle: 'Практикующий психолог, кризисный психолог',
+  url: SITE_URL,
+  image: `${SITE_URL}/og-image.jpg`,
+  email: SocialLink.Email,
   alumniOf: {
     '@type': 'CollegeOrUniversity',
     name: 'Ярославский государственный педагогический университет им. К. Д. Ушинского',
@@ -50,7 +60,7 @@ const psychologistSchema = {
     'принятие решений',
     'самоценность',
   ],
-  sameAs: [SocialLink.B17, SocialLink.Telegram, SocialLink.Vk, SocialLink.Max, SocialLink.Email],
+  sameAs: [SocialLink.B17, SocialLink.Telegram, SocialLink.Vk, SocialLink.Max],
 };
 
 const faqSchema = {
@@ -80,7 +90,8 @@ const websiteSchema = {
   description={pageDescription}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(psychologistSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
   </Fragment>
