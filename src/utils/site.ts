@@ -12,7 +12,6 @@ export const enum SocialLink {
 export const PSYCHOLOGIST_NAME = 'Полина Дворецкая';
 export const PSYCHOLOGIST_FULL_NAME = 'Дворецкая Полина Анатольевна';
 export const CITY = 'Ярославль';
-export const PRICE = '2500 ₽ / 50 минут';
 
 export const NAV_ITEMS = [
   { href: '/#about', label: 'Обо мне' },

@@ -1,5 +1,6 @@
 ---
-import { SocialLink, PRICE } from '@utils/site';
+import { SocialLink } from '@utils/site';
+import { PRICES, formatPrice } from '@utils/prices';
 import Link from '@components/Link.astro';
 
 const formats = [
@@ -20,7 +21,7 @@ const formats = [
   <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-8">
     <h2 class="font-display text-3xl font-semibold text-pine-800 sm:text-4xl">Форматы и стоимость</h2>
     <p class="mt-4 max-w-2xl leading-relaxed text-pine-700">
-      Консультация длится 50 минут. Выберите формат, который удобнее вам, —
+      Консультация длится {PRICES[0].duration}. Выберите формат, который удобнее вам, —
       очную встречу в Ярославле или онлайн.
     </p>
 
@@ -34,8 +35,19 @@ const formats = [
               <li class="rounded-full bg-pine-100 px-3 py-1 text-xs font-medium text-pine-700">{tag}</li>
             ))}
           </ul>
-          <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
-            <p class="font-display text-2xl font-semibold text-pine-600">{PRICE}</p>
+          <div class="mt-6 space-y-4">
+            <ul class="space-y-2">
+              {PRICES.map((option) => (
+                <li class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span class="font-display text-2xl font-semibold text-pine-600">
+                    {formatPrice(option.price, option.currency)}<span class="text-base font-normal text-pine-500"> / {option.duration}</span>
+                  </span>
+                  {option.note && (
+                    <span class="rounded-full bg-pine-100 px-2.5 py-0.5 text-xs font-medium text-pine-700">{option.note}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
             <Link
               href={SocialLink.B17}
               class="inline-flex items-center gap-1.5 rounded-full bg-pine-500 px-6 py-2.5 text-sm font-medium text-cream-50 transition-colors hover:bg-pine-600"

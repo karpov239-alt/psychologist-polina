@@ -10,6 +10,11 @@ import Faq from '@components/home/Faq.astro';
 import Contacts from '@components/home/Contacts.astro';
 import { FAQ_ITEMS } from '@utils/faq';
 import { SITE_URL, SocialLink } from '@utils/site';
+import { formatPriceOption, formatPriceRange, getMinPriceOption } from '@utils/prices';
+
+const cheapestPrice = getMinPriceOption();
+const priceFrom = `от ${formatPriceOption(cheapestPrice)}`;
+const pageDescription = `Психолог Полина Дворецкая в Ярославле: очные и онлайн-консультации, ${priceFrom}. Помогу с отношениями, тревогой, кризисами и поиском себя. Запись в Telegram.`;
 
 const psychologistSchema = {
   '@context': 'https://schema.org',
@@ -19,7 +24,7 @@ const psychologistSchema = {
   url: SITE_URL,
   image: `${SITE_URL}/og-image.jpg`,
   email: SocialLink.Email,
-  priceRange: '2500 RUB',
+  priceRange: formatPriceRange(),
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Ярославль',
@@ -72,7 +77,7 @@ const websiteSchema = {
 
 <Layout
   title="Психолог Полина Дворецкая, г. Ярославль"
-  description="Психолог Полина Дворецкая в Ярославле: очные и онлайн-консультации, 2500 ₽ / 50 минут. Помогу с отношениями, тревогой, кризисами и поиском себя. Запись в Telegram."
+  description={pageDescription}
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(psychologistSchema)} />
